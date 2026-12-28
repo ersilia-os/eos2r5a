@@ -1,0 +1,41 @@
+{
+  "eos_id": "eos2r5a",
+  "slug": "retrosynthetic-accessibility",
+  "task": "Annotation",
+  "subtask": "Property calculation or prediction",
+  "ml_task": "classification",
+  "status": "extracted",
+  "caveat": "The labels are computed: 1 if AiZynthFinder found a synthetic route, 0 if not. The file also holds the authors' test set (19,935 rows), which did not train the model.",
+  "licence_note": "Licence values are copied from the October record and are under review.",
+  "label_origin": "computed",
+  "negatives": "measured",
+  "training_subset": "superset",
+  "n_trained": 179413,
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "ra_score",
+      "status": "extracted",
+      "file": "data/ra_score.csv",
+      "n_rows": 199348,
+      "n_positives": 149936,
+      "label_type": "binary",
+      "label_rule": "1 = AiZynthFinder found a synthetic route, 0 = none found",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/reymond-group/RAscore/blob/469faa0766b8e98131c8abac4dfd2e7980ef7191/data/data.zip",
+      "source_key": "data/uspto_chembl_classification_train.csv, then data/uspto_chembl_classification_test.csv; columns smi and activity",
+      "data_license": "CC-BY-NC-3.0",
+      "data_license_source": "https://doi.org/10.1039/D0SC05401A",
+      "data_license_basis": "paper-license",
+      "evidence": "December review: stored file = train + test files; builder.py fits on the training file only",
+      "note": "ChEMBL subset (the model card names ChEMBL, not the GDB variants); label = AiZynthFinder found a synthetic route; train+test re-concatenated"
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-23"
+  }
+}
